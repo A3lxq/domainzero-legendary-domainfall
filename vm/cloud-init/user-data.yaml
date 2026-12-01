@@ -1,0 +1,42 @@
+#cloud-config
+# First-boot configuration for the "domainzero-legendary-domainfall"
+# CTF VM (Domain Zero Directory series, the game's finale). Native
+# build -- a real Samba AD DC (samba-tool domain provision), no Docker
+# anywhere, matching this box's own Dockerfile's package list exactly
+# (the Docker build's own base, Ubuntu 22.04, was an arbitrary choice
+# already established not to matter -- Samba's AD DC packages
+# provision identically on 24.04, same reasoning used for every other
+# AD-DC VM in this series).
+
+hostname: dz-legendary-domainfall
+manage_etc_hosts: true
+
+users:
+  - name: ctfbuilder
+    gecos: "CTF build/maintenance account (instructor-only, key-based)"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDDpbeIylB2bvID5l33ePY6pqb2ScSrdCyomTHeP3XwD ctf-instructor-build-key"
+
+chpasswd:
+  expire: false
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - samba
+  - samba-dsdb-modules
+  - samba-vfs-modules
+  - winbind
+  - krb5-user
+  - ldap-utils
+  - python3
+
+runcmd:
+  - [bash, -c, "echo 'cloud-init base config applied' > /var/log/ctf-cloudinit.log"]

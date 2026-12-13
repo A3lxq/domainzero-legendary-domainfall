@@ -29,6 +29,10 @@ and also rejected, since it needs much broader join-level rights
 domain-NC ACE provides. The ACL-abuse mechanic above is the real,
 verified alternative.
 
+> "GHOST-0 was never closed. Whoever opened that ticket thought it was
+> one account. It wasn't." — see [`STORY.md`](STORY.md) for the full
+> case file.
+
 ## Running it
 
 This box is built and provisioned per-team by
@@ -53,3 +57,7 @@ docker run -d --cap-add SYS_ADMIN --cap-add NET_ADMIN \
 Note the required `--cap-add SYS_ADMIN --cap-add NET_ADMIN` -- a plain
 `docker run` without these will fail during the AD domain provision
 step.
+
+## More
+
+- [`STORY.md`](STORY.md) — the in-universe case file
